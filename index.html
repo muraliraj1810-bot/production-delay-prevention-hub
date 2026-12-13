@@ -1,0 +1,601 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;Production Delay Prevention Hub | By Muraliraj&lt;/title&gt;
+&lt;meta name="description" content="Spot production risks before they become costly delays. Free 15-point operational self-assessment for manufacturing owners and SMBs by Muraliraj."&gt;
+&lt;link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;rect width='32' height='32' rx='6' fill='%23101D32'/&gt;&lt;text x='16' y='22' font-size='18' text-anchor='middle' fill='%23F59E0B' font-family='Arial' font-weight='bold'&gt;P&lt;/text&gt;&lt;/svg&gt;"&gt;
+&lt;style&gt;
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#101D32;--blue:#2563EB;--orange:#F59E0B;--white:#FFFFFF;--grey:#F3F4F6;--dark-grey:#6B7280;--text:#1F2937;--green:#10B981;--red:#EF4444}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--text);background:var(--white);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+
+/* Header */
+.site-header{background:var(--navy);color:var(--white);padding:1rem 1.5rem;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.25rem;font-weight:700;letter-spacing:-.5px;display:flex;align-items:center;gap:.5rem}
+.logo svg{flex-shrink:0}
+.header-cta{background:var(--orange);color:var(--navy);padding:.5rem 1.25rem;border-radius:6px;font-weight:600;font-size:.875rem;transition:background .2s}
+.header-cta:hover{background:#D97706}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#1a2d4a 100%);color:var(--white);padding:5rem 1.5rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(37,99,235,.15) 0%,transparent 70%);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-30%;left:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(245,158,11,.1) 0%,transparent 70%);border-radius:50%}
+.hero-content{position:relative;z-index:1;max-width:800px;margin:0 auto}
+.hero h1{font-size:clamp(2rem,5vw,3.25rem);font-weight:800;line-height:1.15;margin-bottom:1.25rem;letter-spacing:-.5px}
+.hero h1 span{color:var(--orange)}
+.hero p{font-size:clamp(1rem,2.5vw,1.25rem);color:#94A3B8;max-width:640px;margin:0 auto 2rem;line-height:1.7}
+.cta-btn{display:inline-block;background:var(--blue);color:var(--white);padding:.875rem 2.5rem;border-radius:8px;font-size:1.125rem;font-weight:600;transition:all .2s;border:none}
+.cta-btn:hover{background:#1D4ED8;transform:translateY(-2px);box-shadow:0 8px 25px rgba(37,99,235,.35)}
+.cta-sub{font-size:.8rem;color:#64748B;margin-top:.75rem}
+
+/* Sections */
+section{padding:4rem 1.5rem}
+.container{max-width:960px;margin:0 auto}
+.section-title{font-size:clamp(1.5rem,3.5vw,2.25rem);font-weight:700;color:var(--navy);text-align:center;margin-bottom:.5rem}
+.section-desc{text-align:center;color:var(--dark-grey);max-width:600px;margin:0 auto 2.5rem;font-size:1rem}
+
+/* Checklist */
+.checklist-section{background:var(--grey)}
+.progress-area{text-align:center;margin-bottom:2rem}
+.progress-bar-wrap{background:#D1D5DB;border-radius:99px;height:12px;max-width:400px;margin:.75rem auto 0;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--orange));border-radius:99px;transition:width .4s ease;width:0%}
+.progress-text{font-weight:600;color:var(--navy);font-size:1rem}
+
+.category{background:var(--white);border-radius:12px;padding:1.5rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.category-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
+.category-title{font-size:1.125rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:.5rem}
+.category-title svg{flex-shrink:0}
+.category-progress{font-size:.8rem;color:var(--dark-grey);font-weight:500;background:var(--grey);padding:.25rem .75rem;border-radius:99px}
+.checklist-item{display:flex;align-items:flex-start;gap:.75rem;padding:.625rem 0;border-bottom:1px solid #E5E7EB}
+.checklist-item:last-child{border-bottom:none}
+.checklist-item input[type="checkbox"]{width:20px;height:20px;margin-top:2px;accent-color:var(--blue);cursor:pointer;flex-shrink:0}
+.checklist-item label{cursor:pointer;font-size:.975rem;line-height:1.5;user-select:none}
+.checklist-item input[type="checkbox"]:checked+label{color:var(--dark-grey);text-decoration:line-through}
+
+.calculate-btn{display:block;margin:2rem auto 0;background:var(--blue);color:var(--white);padding:1rem 3rem;border-radius:8px;font-size:1.125rem;font-weight:700;transition:all .2s}
+.calculate-btn:hover{background:#1D4ED8;transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,99,235,.3)}
+
+/* Results */
+.results-section{display:none}
+.results-section.visible{display:block}
+.result-card{background:var(--white);border-radius:16px;padding:2.5rem;box-shadow:0 4px 20px rgba(0,0,0,.08);text-align:center;margin-bottom:2rem}
+.score-display{font-size:3.5rem;font-weight:800;margin:.5rem 0}
+.score-label{font-size:1.5rem;font-weight:700;margin-bottom:.5rem}
+.score-desc{color:var(--dark-grey);max-width:550px;margin:0 auto;font-size:.95rem;line-height:1.7}
+.score-good{color:var(--green)}
+.score-moderate{color:var(--orange)}
+.score-high{color:#EA580C}
+.score-critical{color:var(--red)}
+
+.category-gaps{margin-top:2rem;text-align:left}
+.gap-category{margin-bottom:1.25rem}
+.gap-category h4{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.gap-badge{background:var(--red);color:var(--white);font-size:.75rem;padding:.15rem .5rem;border-radius:99px;font-weight:600}
+.gap-list{list-style:none;padding:0}
+.gap-list li{padding:.35rem 0;font-size:.9rem;color:var(--text);display:flex;align-items:flex-start;gap:.5rem}
+.gap-list li::before{content:'✗';color:var(--red);font-weight:700;flex-shrink:0}
+.no-gaps{color:var(--green);font-weight:600;font-size:1rem;text-align:center;padding:1rem}
+
+.recommendations{background:#EFF6FF;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:1.5rem;margin-top:1.5rem;text-align:left}
+.recommendations h4{color:var(--navy);font-size:1.125rem;font-weight:700;margin-bottom:.75rem}
+.recommendations ul{list-style:none;padding:0}
+.recommendations li{padding:.4rem 0;font-size:.925rem;display:flex;align-items:flex-start;gap:.5rem}
+.recommendations li::before{content:'→';color:var(--blue);font-weight:700;flex-shrink:0}
+
+/* Lead Form */
+.lead-section{background:var(--grey)}
+.lead-form{max-width:560px;margin:0 auto;background:var(--white);border-radius:16px;padding:2rem;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-weight:600;font-size:.875rem;color:var(--navy);margin-bottom:.375rem}
+.form-group .required{color:var(--red)}
+.form-group input,.form-group select{width:100%;padding:.75rem 1rem;border:2px solid #D1D5DB;border-radius:8px;font-size:1rem;transition:border-color .2s;background:var(--white)}
+.form-group input:focus,.form-group select:focus{border-color:var(--blue)}
+.consent-group{display:flex;align-items:flex-start;gap:.5rem;margin-bottom:1.25rem}
+.consent-group input[type="checkbox"]{width:18px;height:18px;margin-top:3px;accent-color:var(--blue);flex-shrink:0}
+.consent-group label{font-size:.85rem;color:var(--dark-grey);line-height:1.5;cursor:pointer}
+.submit-btn{width:100%;background:var(--blue);color:var(--white);padding:.875rem;border-radius:8px;font-size:1rem;font-weight:700;transition:all .2s}
+.submit-btn:hover{background:#1D4ED8}
+.form-notice{display:none;background:#FEF3C7;border:1px solid var(--orange);border-radius:8px;padding:1rem;margin-top:1rem;font-size:.9rem;color:#92400E;line-height:1.6;text-align:center}
+.form-notice.visible{display:block}
+
+/* Print */
+.print-btn{display:block;margin:1.5rem auto 0;background:var(--navy);color:var(--white);padding:.75rem 2rem;border-radius:8px;font-size:1rem;font-weight:600;transition:background .2s}
+.print-btn:hover{background:#1a2d4a}
+
+/* Solutions */
+.solutions-section{background:var(--white)}
+.solutions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.solution-card{background:var(--grey);border-radius:12px;padding:1.75rem;transition:transform .2s,box-shadow .2s}
+.solution-card:hover{transform:translateY(-4px);box-shadow:0 8px 25px rgba(0,0,0,.08)}
+.solution-icon{width:48px;height:48px;background:var(--blue);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.solution-icon svg{width:24px;height:24px;fill:var(--white)}
+.solution-card h3{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:.5rem}
+.solution-card p{font-size:.9rem;color:var(--dark-grey);line-height:1.6}
+
+/* Consultation CTA */
+.consultation-section{background:linear-gradient(135deg,var(--navy),#1a2d4a);color:var(--white);text-align:center;padding:4rem 1.5rem}
+.consultation-section h2{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:700;margin-bottom:.75rem}
+.consultation-section p{color:#94A3B8;max-width:500px;margin:0 auto 1.5rem;font-size:1rem}
+.consult-btn{background:var(--orange);color:var(--navy);padding:.875rem 2rem;border-radius:8px;font-size:1rem;font-weight:700;transition:all .2s;display:inline-block}
+.consult-btn:hover{background:#D97706;transform:translateY(-2px)}
+.consult-note{font-size:.8rem;color:#64748B;margin-top:.75rem}
+
+/* Footer */
+.site-footer{background:var(--navy);color:#94A3B8;text-align:center;padding:1.5rem;font-size:.875rem}
+.site-footer span{color:var(--orange);font-weight:600}
+
+/* Print styles */
+@media print{
+.site-header,.hero,.checklist-section,.lead-section,.solutions-section,.consultation-section,.site-footer,.calculate-btn,.print-btn,.cta-btn,.header-cta{display:none!important}
+.results-section{display:block!important}
+.result-card{box-shadow:none;padding:1rem}
+body{color:#000}
+.report-header{display:block!important;text-align:center;margin-bottom:1.5rem}
+.report-header h2{font-size:1.5rem;color:var(--navy)}
+.report-header p{color:#555}
+.recommendations{background:#f9f9f9;border-left-color:#333}
+.category-gaps .gap-list li::before{color:#333}
+}
+.report-header{display:none}
+
+/* Mobile */
+@media(max-width:640px){
+.hero{padding:3rem 1rem 2.5rem}
+.hero h1{font-size:1.75rem}
+section{padding:2.5rem 1rem}
+.category{padding:1rem}
+.result-card{padding:1.5rem}
+.lead-form{padding:1.25rem}
+.solutions-grid{grid-template-columns:1fr}
+.site-header{padding:.75rem 1rem}
+.logo{font-size:1rem}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;header class="site-header" role="banner"&gt;
+&lt;a href="#" class="logo" aria-label="Production Delay Prevention Hub Home"&gt;
+&lt;svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"&gt;&lt;rect width="32" height="32" rx="6" fill="#F59E0B"/&gt;&lt;text x="16" y="22" font-size="18" text-anchor="middle" fill="#101D32" font-family="Arial" font-weight="bold"&gt;P&lt;/text&gt;&lt;/svg&gt;
+Production Delay Prevention Hub
+&lt;/a&gt;
+&lt;a href="#checklist" class="header-cta" role="button"&gt;Start Assessment&lt;/a&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+&lt;section class="hero" aria-label="Hero"&gt;
+&lt;div class="hero-content"&gt;
+&lt;h1&gt;Spot production risks &lt;span&gt;before they become costly delays.&lt;/span&gt;&lt;/h1&gt;
+&lt;p&gt;A practical 15-point operational self-assessment designed for manufacturing owners and SMBs. This tool identifies process gaps — it is not a guaranteed prediction of future delays, but a roadmap to operational visibility.&lt;/p&gt;
+&lt;button class="cta-btn" onclick="document.getElementById('checklist').scrollIntoView({behavior:'smooth'})" aria-label="Scroll to checklist"&gt;Check Your Production Gaps →&lt;/button&gt;
+&lt;p class="cta-sub"&gt;Takes 2 minutes · No sign-up required · Instant results&lt;/p&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="checklist-section" id="checklist" aria-label="Operational Self-Assessment"&gt;
+&lt;div class="container"&gt;
+&lt;h2 class="section-title"&gt;Your 15-Point Operational Self-Assessment&lt;/h2&gt;
+&lt;p class="section-desc"&gt;Check every practice your factory already follows. Unchecked items reveal where your process gaps are.&lt;/p&gt;
+
+&lt;div class="progress-area" role="status" aria-live="polite"&gt;
+&lt;span class="progress-text" id="progressText"&gt;0 of 15 checked&lt;/span&gt;
+&lt;div class="progress-bar-wrap" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="15" id="progressBarWrap"&gt;
+&lt;div class="progress-bar-fill" id="progressBarFill"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;fieldset class="category" style="border:none"&gt;
+&lt;legend class="category-title"&gt;
+&lt;svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" aria-hidden="true"&gt;&lt;path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/&gt;&lt;/svg&gt;
+Raw Material &amp; Inventory
+&lt;/legend&gt;
+&lt;span class="category-progress" id="cat1Progress"&gt;0/3 checked&lt;/span&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q1" data-cat="1" aria-label="Stock levels checked regularly"&gt;
+&lt;label for="q1"&gt;Stock levels are checked regularly across all raw materials&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q2" data-cat="1" aria-label="Minimum stock levels defined"&gt;
+&lt;label for="q2"&gt;Minimum stock levels are defined and monitored for critical materials&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q3" data-cat="1" aria-label="Purchase orders raised before materials run out"&gt;
+&lt;label for="q3"&gt;Purchase orders are raised before materials run out, not after&lt;/label&gt;
+&lt;/div&gt;
+&lt;/fieldset&gt;
+
+&lt;fieldset class="category" style="border:none"&gt;
+&lt;legend class="category-title"&gt;
+&lt;svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="3"/&gt;&lt;path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/&gt;&lt;/svg&gt;
+Machine &amp; Equipment
+&lt;/legend&gt;
+&lt;span class="category-progress" id="cat2Progress"&gt;0/3 checked&lt;/span&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q4" data-cat="2" aria-label="Preventive maintenance scheduled"&gt;
+&lt;label for="q4"&gt;Preventive maintenance is scheduled and followed for all critical machines&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q5" data-cat="2" aria-label="Breakdowns recorded and monitored"&gt;
+&lt;label for="q5"&gt;Breakdowns are recorded, tracked, and monitored for patterns&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q6" data-cat="2" aria-label="Maintenance reminders sent"&gt;
+&lt;label for="q6"&gt;Maintenance reminders are sent automatically before due dates&lt;/label&gt;
+&lt;/div&gt;
+&lt;/fieldset&gt;
+
+&lt;fieldset class="category" style="border:none"&gt;
+&lt;legend class="category-title"&gt;
+&lt;svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" aria-hidden="true"&gt;&lt;path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/&gt;&lt;circle cx="9" cy="7" r="4"/&gt;&lt;path d="M23 21v-2a4 4 0 00-3-3.87"/&gt;&lt;path d="M16 3.13a4 4 0 010 7.75"/&gt;&lt;/svg&gt;
+Workforce &amp; Production Planning
+&lt;/legend&gt;
+&lt;span class="category-progress" id="cat3Progress"&gt;0/3 checked&lt;/span&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q7" data-cat="3" aria-label="Daily production targets communicated"&gt;
+&lt;label for="q7"&gt;Daily production targets are clearly communicated to the team&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q8" data-cat="3" aria-label="Employee availability checked"&gt;
+&lt;label for="q8"&gt;Employee availability is checked before assigning daily tasks&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q9" data-cat="3" aria-label="Pending jobs and bottlenecks reviewed daily"&gt;
+&lt;label for="q9"&gt;Pending jobs and bottlenecks are reviewed daily with the team&lt;/label&gt;
+&lt;/div&gt;
+&lt;/fieldset&gt;
+
+&lt;fieldset class="category" style="border:none"&gt;
+&lt;legend class="category-title"&gt;
+&lt;svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/&gt;&lt;polyline points="14 2 14 8 20 8"/&gt;&lt;line x1="16" y1="13" x2="8" y2="13"/&gt;&lt;line x1="16" y1="17" x2="8" y2="17"/&gt;&lt;polyline points="10 9 9 9 8 9"/&gt;&lt;/svg&gt;
+Order &amp; Customer Management
+&lt;/legend&gt;
+&lt;span class="category-progress" id="cat4Progress"&gt;0/3 checked&lt;/span&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q10" data-cat="4" aria-label="Orders tracked against delivery dates"&gt;
+&lt;label for="q10"&gt;All orders are tracked against confirmed delivery dates&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q11" data-cat="4" aria-label="Delays identified and communicated promptly"&gt;
+&lt;label for="q11"&gt;Potential delays are identified early and communicated to customers promptly&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q12" data-cat="4" aria-label="Urgent jobs highlighted"&gt;
+&lt;label for="q12"&gt;Urgent and high-priority jobs are highlighted in the production schedule&lt;/label&gt;
+&lt;/div&gt;
+&lt;/fieldset&gt;
+
+&lt;fieldset class="category" style="border:none"&gt;
+&lt;legend class="category-title"&gt;
+&lt;svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" aria-hidden="true"&gt;&lt;polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/&gt;&lt;/svg&gt;
+Reporting &amp; Communication
+&lt;/legend&gt;
+&lt;span class="category-progress" id="cat5Progress"&gt;0/3 checked&lt;/span&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q13" data-cat="5" aria-label="Daily production updates collected"&gt;
+&lt;label for="q13"&gt;Daily production updates are systematically collected from each shift/line&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q14" data-cat="5" aria-label="Managers notified of issues"&gt;
+&lt;label for="q14"&gt;Managers are notified immediately when issues arise on the floor&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="checklist-item"&gt;
+&lt;input type="checkbox" id="q15" data-cat="5" aria-label="Daily production summary available without manual compilation"&gt;
+&lt;label for="q15"&gt;A daily production summary is available without manual compilation effort&lt;/label&gt;
+&lt;/div&gt;
+&lt;/fieldset&gt;
+
+&lt;button class="calculate-btn" id="calculateBtn" aria-label="Calculate your risk score"&gt;Calculate My Results →&lt;/button&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="results-section" id="resultsSection" aria-label="Assessment Results"&gt;
+&lt;div class="container"&gt;
+&lt;div class="report-header" id="reportHeader"&gt;
+&lt;h2&gt;Production Delay Prevention Hub — Assessment Report&lt;/h2&gt;
+&lt;p id="reportDate"&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="result-card" id="resultCard"&gt;
+&lt;div class="score-display" id="scoreDisplay"&gt;&lt;/div&gt;
+&lt;div class="score-label" id="scoreLabel"&gt;&lt;/div&gt;
+&lt;div class="score-desc" id="scoreDesc"&gt;&lt;/div&gt;
+
+&lt;div class="category-gaps" id="categoryGaps"&gt;&lt;/div&gt;
+
+&lt;div class="recommendations" id="recommendations"&gt;
+&lt;h4&gt;📋 Personalized Recommendations&lt;/h4&gt;
+&lt;ul id="recommendationsList"&gt;&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;button class="print-btn" onclick="window.print()" aria-label="Print this report"&gt;🖨️ Print / Save as PDF Report&lt;/button&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="lead-section" id="leadSection" aria-label="Contact Information Form" style="display:none"&gt;
+&lt;div class="container"&gt;
+&lt;h2 class="section-title"&gt;Want Help Addressing These Gaps?&lt;/h2&gt;
+&lt;p class="section-desc"&gt;Share your details and we'll reach out with a tailored action plan. (Preview — secure lead storage coming soon)&lt;/p&gt;
+&lt;form class="lead-form" id="leadForm" novalidate aria-label="Lead capture form"&gt;
+&lt;div class="form-group"&gt;
+&lt;label for="leadName"&gt;Your Name &lt;span class="required" aria-label="required"&gt;*&lt;/span&gt;&lt;/label&gt;
+&lt;input type="text" id="leadName" name="name" required autocomplete="name" placeholder="e.g. Ravi Kumar"&gt;
+&lt;/div&gt;
+&lt;div class="form-group"&gt;
+&lt;label for="leadCompany"&gt;Company Name &lt;span class="required" aria-label="required"&gt;*&lt;/span&gt;&lt;/label&gt;
+&lt;input type="text" id="leadCompany" name="company" required autocomplete="organization" placeholder="e.g. Kumar Precision Works"&gt;
+&lt;/div&gt;
+&lt;div class="form-group"&gt;
+&lt;label for="leadEmail"&gt;Business Email &lt;span class="required" aria-label="required"&gt;*&lt;/span&gt;&lt;/label&gt;
+&lt;input type="email" id="leadEmail" name="email" required autocomplete="email" placeholder="e.g. ravi@kumarprecision.com"&gt;
+&lt;/div&gt;
+&lt;div class="form-group"&gt;
+&lt;label for="leadWhatsApp"&gt;WhatsApp Number &lt;span class="required" aria-label="required"&gt;*&lt;/span&gt;&lt;/label&gt;
+&lt;input type="tel" id="leadWhatsApp" name="whatsapp" required autocomplete="tel" placeholder="e.g. +91 98765 43210"&gt;
+&lt;/div&gt;
+&lt;div class="form-group"&gt;
+&lt;label for="leadIndustry"&gt;Industry &lt;span class="required" aria-label="required"&gt;*&lt;/span&gt;&lt;/label&gt;
+&lt;select id="leadIndustry" name="industry" required&gt;
+&lt;option value="" disabled selected&gt;Select your industry&lt;/option&gt;
+&lt;option value="auto-components"&gt;Auto Components&lt;/option&gt;
+&lt;option value="metal-fabrication"&gt;Metal Fabrication&lt;/option&gt;
+&lt;option value="plastic-injection"&gt;Plastics / Injection Molding&lt;/option&gt;
+&lt;option value="electronics"&gt;Electronics Assembly&lt;/option&gt;
+&lt;option value="food-processing"&gt;Food Processing&lt;/option&gt;
+&lt;option value="textiles"&gt;Textiles / Garments&lt;/option&gt;
+&lt;option value="packaging"&gt;Packaging&lt;/option&gt;
+&lt;option value="other"&gt;Other Manufacturing&lt;/option&gt;
+&lt;/select&gt;
+&lt;/div&gt;
+&lt;div class="form-group"&gt;
+&lt;label for="leadEmployees"&gt;Employee Count (optional)&lt;/label&gt;
+&lt;select id="leadEmployees" name="employees"&gt;
+&lt;option value="" selected&gt;Select range&lt;/option&gt;
+&lt;option value="1-10"&gt;1–10&lt;/option&gt;
+&lt;option value="11-50"&gt;11–50&lt;/option&gt;
+&lt;option value="51-200"&gt;51–200&lt;/option&gt;
+&lt;option value="201-500"&gt;201–500&lt;/option&gt;
+&lt;option value="500+"&gt;500+&lt;/option&gt;
+&lt;/select&gt;
+&lt;/div&gt;
+&lt;div class="consent-group"&gt;
+&lt;input type="checkbox" id="leadConsent" name="consent" required&gt;
+&lt;label for="leadConsent"&gt;I agree to be contacted regarding production improvement resources. I understand this is a preview form and my data is not stored on any server. &lt;span class="required"&gt;*&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+&lt;button type="submit" class="submit-btn" aria-label="Submit lead form"&gt;Submit →&lt;/button&gt;
+&lt;div class="form-notice" id="formNotice" role="alert"&gt;
+&lt;strong&gt;⚠️ Preview Notice:&lt;/strong&gt; This form is a front-end preview only. No data is sent or stored. Secure lead storage will be enabled after backend connection. Thank you for your interest!
+&lt;/div&gt;
+&lt;/form&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="solutions-section" id="solutions" aria-label="Our Solutions"&gt;
+&lt;div class="container"&gt;
+&lt;h2 class="section-title"&gtHow We Help You Prevent Delays&lt;/h2&gt;
+&lt;p class="section-desc"&gt;Practical automation tools built for manufacturing SMBs — no complex setup required.&lt;/p&gt;
+&lt;div class="solutions-grid"&gt;
+&lt;article class="solution-card"&gt;
+&lt;div class="solution-icon"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" fill="none" stroke="white" stroke-width="2"/&gt;&lt;/svg&gt;&lt;/div&gt;
+&lt;h3&gt;Smart Inventory Alerts&lt;/h3&gt;
+&lt;p&gt;Get notified before raw materials run low. Define minimums, track usage, and auto-raise purchase orders — so production never stops for lack of materials.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article class="solution-card"&gt;
+&lt;div class="solution-icon"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" fill="none" stroke="white" stroke-width="2"/&gt;&lt;/svg&gt;&lt;/div&gt;
+&lt;h3&gt;Production Reporting&lt;/h3&gt;
+&lt;p&gt;Collect daily production data automatically. Get a clear summary without manual compilation — see output, targets, and variances at a glance.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article class="solution-card"&gt;
+&lt;div class="solution-icon"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="3" fill="none" stroke="white" stroke-width="2"/&gt;&lt;path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" fill="none" stroke="white" stroke-width="2"/&gt;&lt;/svg&gt;&lt;/div&gt;
+&lt;h3&gt;Preventive Maintenance Reminders&lt;/h3&gt;
+&lt;p&gt;Never miss a scheduled service. Automated reminders ensure machines are maintained before breakdowns happen, reducing unplanned downtime.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article class="solution-card"&gt;
+&lt;div class="solution-icon"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" fill="none" stroke="white" stroke-width="2"/&gt;&lt;circle cx="9" cy="7" r="4" fill="none" stroke="white" stroke-width="2"/&gt;&lt;path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" fill="none" stroke="white" stroke-width="2"/&gt;&lt;/svg&gt;&lt;/div&gt;
+&lt;h3&gt;Workforce Task Coordination&lt;/h3&gt;
+&lt;p&gt;Assign daily tasks, track availability, and review bottlenecks with your team — all from a single dashboard that keeps everyone aligned.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article class="solution-card"&gt;
+&lt;div class="solution-icon"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" fill="none" stroke="white" stroke-width="2"/&gt;&lt;polyline points="14 2 14 8 20 8" fill="none" stroke="white" stroke-width="2"/&gt;&lt;line x1="16" y1="13" x2="8" y2="13" stroke="white" stroke-width="2"/&gt;&lt;line x1="16" y1="17" x2="8" y2="17" stroke="white" stroke-width="2"/&gt;&lt;/svg&gt;&lt;/div&gt;
+&lt;h3&gt;Order Tracking&lt;/h3&gt;
+&lt;p&gt;Track every order against delivery dates. Identify at-risk orders early, highlight urgent jobs, and keep customers informed before delays happen.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article class="solution-card"&gt;
+&lt;div class="solution-icon"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" fill="none" stroke="white" stroke-width="2"/&gt;&lt;/svg&gt;&lt;/div&gt;
+&lt;h3&gt;WhatsApp Automation&lt;/h3&gt;
+&lt;p&gt;Send production updates, delay alerts, and task reminders directly to your team and customers via WhatsApp — where they already are.&lt;/p&gt;
+&lt;/article&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="consultation-section" id="consultation" aria-label="Free Consultation"&gt;
+&lt;h2&gt;📞 Free 20-Minute Production Consultation&lt;/h2&gt;
+&lt;p&gt;Not sure where to start? Book a free consultation with Muraliraj to review your production workflow and identify quick wins.&lt;/p&gt;
+&lt;button class="consult-btn" aria-label="Book consultation"&gt;Contact details will be added soon&lt;/button&gt;
+&lt;p class="consult-note"&gt;We're setting up our contact channels. Check back soon!&lt;/p&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer class="site-footer" role="contentinfo"&gt;
+&lt;p&gt;Built by &lt;span&gt;Muraliraj&lt;/span&gt; | Manufacturing workflow automation&lt;/p&gt;
+&lt;/footer&gt;
+
+&lt;script&gt;
+(function(){
+  var categories = {
+    1: { name: "Raw Material &amp; Inventory", items: [
+      { id: "q1", label: "Stock levels are checked regularly across all raw materials", tip: "Set up a daily or weekly stock check routine. Use simple visual tools like bin cards or a shared spreadsheet to track raw material levels." },
+      { id: "q2", label: "Minimum stock levels are defined and monitored for critical materials", tip: "Define minimum stock levels for each critical raw material. Set reorder points so purchasing knows when to act before materials run out." },
+      { id: "q3", label: "Purchase orders are raised before materials run out, not after", tip: "Create a purchase order trigger linked to your minimum stock levels. This ensures procurement is notified proactively, not reactively." }
+    ]},
+    2: { name: "Machine &amp; Equipment", items: [
+      { id: "q4", label: "Preventive maintenance is scheduled and followed for all critical machines", tip: "Create a preventive maintenance schedule for every critical machine. Even a simple calendar reminder system is better than ad-hoc repairs." },
+      { id: "q5", label: "Breakdowns are recorded, tracked, and monitored for patterns", tip: "Start logging every breakdown with date, duration, and root cause. Patterns will emerge that tell you which machines need attention first." },
+      { id: "q6", label: "Maintenance reminders are sent automatically before due dates", tip: "Set up automated reminders (even WhatsApp or SMS) for upcoming maintenance. This removes the dependency on someone remembering manually." }
+    ]},
+    3: { name: "Workforce &amp; Production Planning", items: [
+      { id: "q7", label: "Daily production targets are clearly communicated to the team", tip: "Start each day with a 5-minute target briefing. Post daily targets on a visible board or send them via group message to the team." },
+      { id: "q8", label: "Employee availability is checked before assigning daily tasks", tip: "Implement a quick daily check-in for employee availability. Know who's present before assigning tasks to avoid mid-day disruptions." },
+      { id: "q9", label: "Pending jobs and bottlenecks are reviewed daily with the team", tip: "Hold a brief daily review of pending jobs. Identify bottlenecks early and reassign resources before they cause delays." }
+    ]},
+    4: { name: "Order &amp; Customer Management", items: [
+      { id: "q10", label: "All orders are tracked against confirmed delivery dates", tip: "Maintain a live order tracker with delivery dates. Even a simple shared spreadsheet works — the key is visibility across the team." },
+      { id: "q11", label: "Potential delays are identified early and communicated to customers promptly", tip: "Set internal alert dates 2-3 days before delivery. If a job is behind, notify the customer early — proactive communication builds trust." },
+      { id: "q12", label: "Urgent and high-priority jobs are highlighted in the production schedule", tip: "Use color coding or priority tags in your schedule. Ensure urgent jobs are visible at a glance and not buried among routine orders." }
+    ]},
+    5: { name: "Reporting &amp; Communication", items: [
+      { id: "q13", label: "Daily production updates are systematically collected from each shift/line", tip: "Create a simple daily report template for each shift. Collect output numbers, issues, and downtime — keep it to 5 minutes per shift." },
+      { id: "q14", label: "Managers are notified immediately when issues arise on the floor", tip: "Establish a quick escalation process. When a floor issue is flagged, a manager should be notified within minutes, not hours." },
+      { id: "q15", label: "A daily production summary is available without manual compilation effort", tip: "Automate your daily summary. Even a simple formula-driven sheet that pulls from shift reports saves hours and improves accuracy." }
+    ]}
+  };
+
+  var checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+  var progressText = document.getElementById('progressText');
+  var progressBarFill = document.getElementById('progressBarFill');
+  var progressBarWrap = document.getElementById('progressBarWrap');
+  var calculateBtn = document.getElementById('calculateBtn');
+  var resultsSection = document.getElementById('resultsSection');
+  var leadSection = document.getElementById('leadSection');
+
+  function updateProgress() {
+    var total = checkboxes.length;
+    var checked = 0;
+    var catCounts = {1:0, 2:0, 3:0, 4:0, 5:0};
+    checkboxes.forEach(function(cb) {
+      if (cb.checked) {
+        checked++;
+        catCounts[cb.getAttribute('data-cat')]++;
+      }
+    });
+    var pct = Math.round((checked / total) * 100);
+    progressText.textContent = checked + ' of ' + total + ' checked';
+    progressBarFill.style.width = pct + '%';
+    progressBarWrap.setAttribute('aria-valuenow', checked);
+
+    for (var c = 1; c &lt;= 5; c++) {
+      var el = document.getElementById('cat' + c + 'Progress');
+      if (el) el.textContent = catCounts[c] + '/3 checked';
+    }
+  }
+
+  checkboxes.forEach(function(cb) {
+    cb.addEventListener('change', updateProgress);
+  });
+
+  calculateBtn.addEventListener('click', function() {
+    var total = checkboxes.length;
+    var unchecked = [];
+    var catUnchecked = {1:[], 2:[], 3:[], 4:[], 5:[]};
+
+    checkboxes.forEach(function(cb) {
+      if (!cb.checked) {
+        var cat = parseInt(cb.getAttribute('data-cat'));
+        var item = categories[cat].items.find(function(i){ return i.id === cb.id; });
+        unchecked.push(item);
+        catUnchecked[cat].push(item);
+      }
+    });
+
+    var score = unchecked.length;
+    var scoreDisplay = document.getElementById('scoreDisplay');
+    var scoreLabel = document.getElementById('scoreLabel');
+    var scoreDesc = document.getElementById('scoreDesc');
+    var categoryGaps = document.getElementById('categoryGaps');
+    var recommendationsList = document.getElementById('recommendationsList');
+    var reportDate = document.getElementById('reportDate');
+
+    var now = new Date();
+    var dateStr = now.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
+    reportDate.textContent = 'Report generated on ' + dateStr;
+
+    scoreDisplay.textContent = score + ' / 15';
+    var level, desc, colorClass;
+    if (score === 0) {
+      level = 'Excellent Operational Visibility';
+      desc = 'Your production processes show strong operational visibility. Keep monitoring and maintaining these practices to sustain your advantage.';
+      colorClass = 'score-good';
+    } else if (score &lt;= 3) {
+      level = 'Good Operational Visibility';
+      desc = 'Your operations have good visibility with minor gaps. Address the unchecked items to move toward full process confidence.';
+      colorClass = 'score-good';
+    } else if (score &lt;= 7) {
+      level = 'Moderate — Needs Review';
+      desc = 'Your operations have moderate process gaps that need attention. Review the categories below and prioritize fixes to reduce delay risk.';
+      colorClass = 'score-moderate';
+    } else if (score &lt;= 11) {
+      level = 'High Risk';
+      desc = 'Multiple process gaps detected. These unchecked areas represent significant risk of production delays. Act on these gaps promptly.';
+      colorClass = 'score-high';
+    } else {
+      level = 'Critical Process Gaps';
+      desc = 'Critical gaps found across your production processes. Immediate action is recommended to establish basic operational visibility and prevent costly delays.';
+      colorClass = 'score-critical';
+    }
+
+    scoreDisplay.className = 'score-display ' + colorClass;
+    scoreLabel.className = 'score-label ' + colorClass;
+    scoreLabel.textContent = level;
+    scoreDesc.textContent = desc + ' Note: This score indicates process gaps, not a guarantee of future delays.';
+
+    var gapsHTML = '';
+    var hasAnyGaps = false;
+    for (var c = 1; c &lt;= 5; c++) {
+      if (catUnchecked[c].length &gt; 0) {
+        hasAnyGaps = true;
+        gapsHTML += '&lt;div class="gap-category"&gt;';
+        gapsHTML += '&lt;h4&gt;' + categories[c].name + ' &lt;span class="gap-badge"&gt;' + catUnchecked[c].length + ' gap' + (catUnchecked[c].length &gt; 1 ? 's' : '') + '&lt;/span&gt;&lt;/h4&gt;';
+        gapsHTML += '&lt;ul class="gap-list"&gt;';
+        catUnchecked[c].forEach(function(item) {
+          gapsHTML += '&lt;li&gt;' + item.label + '&lt;/li&gt;';
+        });
+        gapsHTML += '&lt;/ul&gt;&lt;/div&gt;';
+      }
+    }
+    if (!hasAnyGaps) {
+      gapsHTML = '&lt;p class="no-gaps"&gt;🎉 All 15 practices are in place! No gaps detected.&lt;/p&gt;';
+    }
+    categoryGaps.innerHTML = gapsHTML;
+
+    var recHTML = '';
+    unchecked.forEach(function(item) {
+      recHTML += '&lt;li&gt;&lt;strong&gt;' + item.label.split(' ').slice(0,4).join(' ') + '...&lt;/strong&gt; — ' + item.tip + '&lt;/li&gt;';
+    });
+    if (recHTML === '') {
+      recHTML = '&lt;li&gt;Your operations are well-covered. Focus on continuous improvement and regular reviews.&lt;/li&gt;';
+    }
+    recommendationsList.innerHTML = recHTML;
+
+    resultsSection.classList.add('visible');
+    leadSection.style.display = 'block';
+    resultsSection.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('leadForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var name = document.getElementById('leadName').value.trim();
+    var company = document.getElementById('leadCompany').value.trim();
+    var email = document.getElementById('leadEmail').value.trim();
+    var whatsapp = document.getElementById('leadWhatsApp').value.trim();
+    var industry = document.getElementById('leadIndustry').value;
+    var consent = document.getElementById('leadConsent').checked;
+
+    if (!name || !company || !email || !whatsapp || !industry || !consent) {
+      alert('Please fill in all required fields and accept the consent checkbox.');
+      return;
+    }
+
+    var notice = document.getElementById('formNotice');
+    notice.classList.add('visible');
+  });
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
